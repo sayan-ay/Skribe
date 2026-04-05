@@ -1,0 +1,18 @@
+<% var coverUrl = blog.coverPageUrl; %>
+<% var blogTitle = blog.title; %>
+<% var authorName = blog.createdBy.Name; %>
+<% var blogId = blog._id; %>
+
+<div class="card" style="width: 18rem;">
+    <img src="<%= coverUrl %>" class="card-img-top" alt="<%= blogTitle %>">
+    <div class="card-body">
+        <h5 class="card-title"><%= blogTitle %></h5>
+        <p class="card-text">By <%= authorName %></p>
+        <a href="/blogs/<%= blogId %>" class="btn btn-primary">Read</a>
+
+        <% if(user && user._id.toString() === blog.createdBy._id.toString()) { %>
+        <a href="/blogs/edit/<%= blogId %>" class="btn btn-success">Edit</a>
+        <a href="/blogs/delete/<%= blogId %>" class="btn btn-danger">Delete</a>
+        <% } %>
+    </div>
+</div>

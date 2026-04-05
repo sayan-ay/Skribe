@@ -1,0 +1,91 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top" data-bs-theme="dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Skribe</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/">Home</a>
+                </li>
+
+
+<!--                for logged in-->
+                <% if(isLoggedIn && user) { %>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/blogs/add-new">Create</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <%= user.Name %>
+                    </a>
+                    <ul class="dropdown-menu" style="z-index: 9999;">
+                        <li><a class="dropdown-item" href="/users/<%= user._id %>">Profile</a></li>
+                        
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="/logout">Log Out</a></li>
+                    </ul>
+                </li>
+
+               <% } else { %>
+<!--                for logged out-->
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/login">Sign In</a>
+                </li>
+               <% } %>
+
+
+
+            </ul>
+            <form id="searchForm" class="d-flex" role="search">
+                <input id="navbarSearchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <button id="navbarSearchButton" class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="searchToast" class="toast align-items-center text-bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    This feature will be coming soon
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    window.addEventListener('load', ()=> {
+        const toastEl = document.getElementById('searchToast');
+        if (!toastEl || typeof bootstrap === 'undefined') {
+            return;
+        }
+
+        const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('navbarSearchInput');
+        const searchButton = document.getElementById('navbarSearchButton');
+
+        const showSearchToast =  (event)=> {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            toast.show();
+        };
+
+        if (searchForm) {
+            searchForm.addEventListener('submit', showSearchToast);
+        }
+        if (searchInput) {
+            searchInput.addEventListener('focus', showSearchToast);
+        }
+        if (searchButton) {
+            searchButton.addEventListener('click', showSearchToast);
+        }
+    });
+</script>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= blog.title %></title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <%- include("navbar") %>
+
+<div class="container py-4" style="max-width: 80%;">
+<div class="m-4"><h2><u><%= blog.title%></u></h2></div>
+
+<img src="<%= blog.coverPageUrl %>" class="img-fluid w-100"><br><br>
+<div style="white-space: pre-wrap; overflow-wrap: break-word;"><%- blog.body %></div>
+ <!-- <div class="container m-4 p-4"><pre><%- blog.body %></pre></div> -->
+<div id="userpic" class="m-3">
+    <img src="<%= blog.createdBy.ProfilePic %>" width="50px">
+    <%= blog.createdBy.Name %>
+</div>
+
+<hr>
+
+<div class="container">
+    <h1>Comments</h1>
+
+    <form action="/blogs/<%= blog._id %>/comment" method="POST">
+    <div class="mb-3">
+        <input type="text" name="content" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+    
+
+   <div class="m-3 mt-2">
+    <% comments.forEach(comment=>{  %>
+         <% let commentPic = comment.commentedBy.ProfilePic || "https://placehold.co/50"; %>
+         <img src="<%= commentPic %>" width="50px">
+         <h4 class="fw-bold d-inline"><%= comment.commentedBy.Name %></h4>
+         <div class="m-2" style="white-space: pre-wrap; overflow-wrap: break-word;"><%= comment.content %></div>
+        
+
+        
+        
+          <%if(user && (comment.commentedBy._id.toString())===user._id.toString()) {%>
+              <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+               data-bs-target="#editModal<%= comment._id %>">Edit</button>
+              <a href="/comments/delete/<%= comment._id %>" class="btn btn-danger">Delete</a>
+
+           <!-- modal -->
+                    <div class="modal fade" id="editModal<%= comment._id %>" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Comment</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <form action="/blogs/<%= blog._id %>/comment/<%= comment._id %>/edit" method="POST">
+                    <div class="modal-body">
+                        <textarea name="content" class="form-control" rows="4"><%= comment.content %></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success">Save</button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+            
+         <% } %>
+           <br><hr>
+        
+     <% }) %>
+
+
+
+   </div>
+         
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
